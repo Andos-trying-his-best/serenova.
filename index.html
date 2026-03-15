@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<!-- ============================================================
+     PAGE TITLE — !! REPLACE: Your spa/business name !!
+     ============================================================ -->
+<title>Serenova Spa — Book Your Escape</title>
+
+<!-- ============================================================
+     FONTS — Poppins (headings) + Inter (body)
+     !! REPLACE: Swap font names in @import and :root if desired !!
+     ============================================================ -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,200;0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet"/>
+
+<style>
+/* ================================================================
+   DESIGN TOKENS — Edit everything here first
+   ================================================================ */
+:root {
+  /* BRAND COLORS !! REPLACE: Swap accent colors to match your brand !! */
+  --c-bg:           #fafaf8;
+  --c-surface:      #ffffff; 
+  --c-surface2:     #f5f4f0;
+  --c-border:       #e8e5df;
+  --c-border-soft:  rgba(0,0,0,0.06);
+  --c-text:         #0f0f0d;
+  --c-text-mid:     #4a4a45;
+  --c-text-soft:    #9a9a92;
+  --c-accent:       #1a1a18;        /* Near-black primary */
+  --c-gold:         #c9a96e;        /* !! REPLACE: Your brand accent color !! */
+  --c-gold-light:   #f0e8d8;
+  --c-sage:         #8a9e8a;        /* !! REPLACE: Your secondary accent !! */
+  --c-sage-light:   #edf2ed;
+
+  /* GRADIENTS */
+  --grad-hero:      linear-gradient(160deg, #fafaf8 0%, #f2efe8 60%, #ede8df 100%);
+  --grad-gold:      linear-gradient(135deg, #c9a96e, #e8c98a);
+  --grad-subtle:    linear-gradient(180deg, #fafaf8 0%, #f5f2ec 100%);
+  --grad-dark:      linear-gradient(160deg, #141412 0%, #1e1c18 100%);
+
+  /* SHADOWS */
+  --shadow-sm:      0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md:      0 4px 24px rgba(0,0,0,0.07), 0 2px 8px rgba(0,0,0,0.04);
+  --shadow-lg:      0 20px 60px rgba(0,0,0,0.1), 0 8px 24px rgba(0,0,0,0.06);
+  --shadow-gold:    0 8px 40px rgba(201,169,110,0.2);
+
+  /* ANIMATION SPEEDS — deliberately SLOW and luxurious */
+  --dur-xs:    0.4s;
+  --dur-sm:    0.8s;
+  --dur-md:    1.4s;
+  --dur-lg:    2.2s;
+  --dur-xl:    3.2s;
+  --dur-hero:  4s;
+  --ease:      cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:   cubic-bezier(0.4, 0, 1, 1);
+  --ease-out:  cubic-bezier(0, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* TYPOGRAPHY */
+  --font-head: 'Poppins', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* LAYOUT */
+  --max-w: 1180px;
+  --nav-h: 72px;
+}
+
+/* ================================================================
+   RESET & BASE
+   ================================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-snap-type: y mandatory;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--c-text);
+  background: var(--c-bg);
+  overflow-x: hidden;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Disable snap on mobile */
+@media (max-width: 768px) {
+  html { scroll-snap-type: none; }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 2px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--c-gold); border-radius: 1px; }
+
+/* ================================================================
+   NAVIGATION
+   ================================================================ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 200;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 4rem;
+  background: rgba(250,250,248,0.82);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border-bottom: 1px solid var(--c-border-soft);
+  transition: background var(--dur-sm) var(--ease),
+              box-shadow var(--dur-sm) var(--ease);
+}
+nav.solid {
+  background: rgba(250,250,248,0.96);
+  box-shadow: var(--shadow-sm);
+}
+
+/* !! REPLACE: Your spa/business logo name !! */
+.nav-logo {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--c-text);
+  display: flex; align-items: center; gap: 0.5rem;
+  text-decoration: none;
+}
+.nav-logo-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--grad-gold);
+  animation: breathe 3s ease-in-out infinite;
+}
+@keyframes breathe {
+  0%,100% { transform: scale(1); opacity:1; }
+  50%      { transform: scale(1.4); opacity:0.7; }
+}
+
+.nav-links {
+  display: flex; align-items: center; gap: 2.5rem;
+  list-style: none;
+}
+.nav-links a {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--c-text-mid);
+  text-decoration: none;
+  transition: color var(--dur-xs) var(--ease);
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 1.5px;
+  background: var(--c-gold);
+  transform: scaleX(0); transform-origin: left;
+  transition: transform var(--dur-md) var(--ease);
+  border-radius: 1px;
+}
+.nav-links a:hover { color: var(--c-text); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+/* !! REPLACE: Book button href to your booking system !! */
+.nav-book {
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--c-surface);
+  background: var(--c-accent);
+  padding: 0.6rem 1.4rem;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: transform var(--dur-xs) var(--ease-spring),
+              background var(--dur-xs) var(--ease),
+              box-shadow var(--dur-xs) var(--ease);
+}
+.nav-book:hover {
+  background: var(--c-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-gold);
+}
+
+/* ================================================================
+   SECTION BASE — all sections are 100vh, snap
+   ================================================================ */
+section {
+  min-height: 100vh;
+  scroll-snap-align: start;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================================================================
+   REVEAL ANIMATIONS — triggered by IntersectionObserver in JS
+   ================================================================ */
+.fade-up {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity var(--dur-lg) var(--ease),
+              transform var(--dur-lg) var(--ease);
+}
+.fade-up.in { opacity: 1; transform: translateY(0); }
+
+.fade-in {
+  opacity: 0;
+  transition: opacity var(--dur-lg) var(--ease);
+}
+.fade-in.in { opacity: 1; }
+
+.fade-left {
+  opacity: 0;
+  transform: translateX(-60px);
+  transition: opacity var(--dur-lg) var(--ease),
+              transform var(--dur-lg) var(--ease);
+}
+.fade-left.in { opacity: 1; transform: translateX(0); }
+
+.fade-right {
+  opacity: 0;
+  transform: translateX(60px);
+  transition: opacity var(--dur-lg) var(--ease),
+              transform var(--dur-lg) var(--ease);
+}
+.fade-right.in { opacity: 1; transform: translateX(0); }
+
+.scale-in {
+  opacity: 0;
+  transform: scale(0.92);
+  transition: opacity var(--dur-lg) var(--ease),
+              transform var(--dur-lg) var(--ease-spring);
+}
+.scale-in.in { opacity: 1; transform: scale(1); }
+
+/* Stagger delays */
+.d1 { transition-delay: 0.1s; }
+.d2 { transition-delay: 0.25s; }
+.d3 { transition-delay: 0.42s; }
+.d4 { transition-delay: 0.60s; }
+.d5 { transition-delay: 0.80s; }
+.d6 { transition-delay: 1.02s; }
+
+/* ================================================================
+   TYPOGRAPHY UTILITIES
+   ================================================================ */
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-gold);
+  margin-bottom: 1.4rem;
+}
+.eyebrow-line {
+  display: block; width: 28px; height: 1px;
+  background: var(--c-gold);
+  flex-shrink: 0;
+}
+
+.display-xl {
+  font-family: var(--font-head);
+  font-size: clamp(3.2rem, 7vw, 7.5rem);
+  font-weight: 200;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--c-text);
+}
+.display-xl em {
+  font-style: italic;
+  font-weight: 300;
+  color: var(--c-gold);
+}
+
+.heading-lg {
+  font-family: var(--font-head);
+  font-size: clamp(2rem, 4vw, 4rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.heading-lg em {
+  font-style: italic;
+  color: var(--c-gold);
+}
+
+.heading-md {
+  font-family: var(--font-head);
+  font-size: clamp(1.4rem, 2.5vw, 2.2rem);
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.body-lg {
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--c-text-mid);
+  line-height: 1.75;
+  max-width: 48ch;
+}
+
+.body-sm {
+  font-size: 0.875rem;
+  font-weight: 300;
+  color: var(--c-text-soft);
+  line-height: 1.7;
+}
+
+/* ================================================================
+   BUTTONS
+   ================================================================ */
+.btn {
+  display: inline-flex; align-items: center; gap: 0.65rem;
+  font-family: var(--font-head);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1rem 2rem;
+  border-radius: 100px;
+  border: none; cursor: pointer;
+  position: relative; overflow: hidden;
+  transition: transform var(--dur-xs) var(--ease-spring),
+              box-shadow var(--dur-xs) var(--ease);
+}
+.btn:hover { transform: translateY(-3px); }
+.btn:active { transform: translateY(-1px); }
+
+.btn-dark {
+  background: var(--c-accent);
+  color: #fff;
+}
+.btn-dark:hover { box-shadow: 0 12px 40px rgba(0,0,0,0.2); }
+
+.btn-gold {
+  background: var(--grad-gold);
+  color: #fff;
+}
+.btn-gold:hover { box-shadow: var(--shadow-gold); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--c-text);
+  border: 1.5px solid var(--c-border);
+}
+.btn-outline:hover {
+  border-color: var(--c-text);
+  background: var(--c-text);
+  color: #fff;
+}
+
+/* Shine sweep on hover */
+.btn::before {
+  content: '';
+  position: absolute; top: 0; left: -100%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+  transform: skewX(-20deg);
+  transition: left var(--dur-md) var(--ease);
+}
+.btn:hover::before { left: 140%; }
+
+.btn-icon { font-size: 1rem; transition: transform var(--dur-sm) var(--ease-spring); }
+.btn:hover .btn-icon { transform: translateX(4px); }
+
+/* ================================================================
+   FLOATING BLOB BACKGROUNDS
+   ================================================================ */
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(80px);
+  opacity: 0.35;
+  animation: blobDrift var(--dur-xl) ease-in-out infinite alternate;
+  will-change: transform;
+}
+.blob-gold { background: radial-gradient(circle, #e8d5b0, #d4b07a); }
+.blob-sage { background: radial-gradient(circle, #c4d4c4, #a8c0a8); }
+.blob-warm { background: radial-gradient(circle, #f0e8e0, #e4d4c8); }
+
+@keyframes blobDrift {
+  from { transform: translate(0, 0) scale(1) rotate(0deg); }
+  to   { transform: translate(4%, 6%) scale(1.08) rotate(8deg); }
+}
+
+/* ================================================================
+   SECTION 1: HERO
+   ================================================================ */
+#hero {
+  background: var(--grad-hero);
+  flex-direction: column;
+  padding-top: var(--nav-h);
+  min-height: 100vh;
+}
+
+.hero-bg-mesh {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    radial-gradient(ellipse 70% 50% at 30% 20%, rgba(201,169,110,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 60% at 80% 70%, rgba(138,158,138,0.1) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 60% 10%, rgba(201,169,110,0.06) 0%, transparent 50%);
+  animation: meshShift var(--dur-xl) ease-in-out infinite alternate;
+}
+@keyframes meshShift {
+  from { opacity: 0.8; }
+  to   { opacity: 1; }
+}
+
+/* Subtle dot grid */
+.hero-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(0,0,0,0.07) 1px, transparent 1px);
+  background-size: 40px 40px;
+  opacity: 0.4;
+}
+
+.hero-content {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; align-items: flex-start;
+  max-width: var(--max-w);
+  width: 100%;
+  padding: 0 4rem;
+}
+
+/* Animated entrance — text reveals word by word feel */
+.hero-eyebrow-wrap {
+  opacity: 0;
+  animation: slideUp var(--dur-lg) var(--ease) 0.4s forwards;
+}
+.hero-headline {
+  opacity: 0;
+  animation: slideUp var(--dur-lg) var(--ease) 0.9s forwards;
+  max-width: 14ch;
+  margin-top: 1.2rem;
+}
+.hero-sub {
+  opacity: 0;
+  animation: slideUp var(--dur-lg) var(--ease) 1.6s forwards;
+  margin-top: 1.8rem;
+}
+.hero-actions {
+  opacity: 0;
+  animation: slideUp var(--dur-lg) var(--ease) 2.2s forwards;
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  margin-top: 2.5rem;
+}
+.hero-trust {
+  opacity: 0;
+  animation: slideUp var(--dur-lg) var(--ease) 2.8s forwards;
+  margin-top: 3.5rem;
+  display: flex; align-items: center; gap: 1.5rem;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Trust bar */
+.trust-avatars {
+  display: flex;
+}
+/* !! REPLACE: Trust avatar initials with real customer photos !! */
+.trust-avatar {
+  width: 32px; height: 32px; border-radius: 50%;
+  border: 2px solid white;
+  background: linear-gradient(135deg, var(--c-gold), var(--c-sage));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.55rem; font-weight: 600; color: white;
+  font-family: var(--font-head);
+  margin-left: -8px;
+}
+.trust-avatar:first-child { margin-left: 0; }
+.trust-text { font-size: 0.78rem; color: var(--c-text-mid); }
+.trust-text strong { color: var(--c-text); font-weight: 500; }
+
+/* Floating card (right side decorative) */
+.hero-float-card {
+  position: absolute;
+  right: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 280px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 20px;
+  padding: 1.8rem;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  animation: floatCardIn var(--dur-xl) var(--ease) 1.8s forwards;
+  animation-fill-mode: forwards;
+}
+@keyframes floatCardIn {
+  from { opacity: 0; transform: translateY(-40%) translateX(30px); }
+  to   { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+.float-card-tag {
+  display: inline-block;
+  font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--c-sage); font-weight: 500; margin-bottom: 0.75rem;
+}
+.float-card-title {
+  font-family: var(--font-head); font-size: 1rem; font-weight: 500; margin-bottom: 0.4rem;
+}
+.float-card-sub { font-size: 0.78rem; color: var(--c-text-soft); margin-bottom: 1.2rem; }
+.float-card-row {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--c-border);
+  font-size: 0.78rem;
+}
+.float-card-row:last-child { border-bottom: 1px solid var(--c-border); }
+.fcr-label { color: var(--c-text-soft); }
+.fcr-val { font-weight: 500; color: var(--c-text); }
+.float-card-btn {
+  width: 100%; margin-top: 1.2rem;
+  padding: 0.75rem; border-radius: 10px;
+  background: var(--c-accent); color: #fff;
+  border: none; cursor: pointer; font-family: var(--font-head);
+  font-size: 0.78rem; font-weight: 500; letter-spacing: 0.05em;
+  transition: background var(--dur-xs), transform var(--dur-xs) var(--ease-spring);
+}
+.float-card-btn:hover { background: var(--c-gold); transform: scale(1.02); }
+
+/* Scroll indicator */
+.scroll-cue {
+  position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  opacity: 0; animation: slideUp var(--dur-lg) var(--ease) 3.2s forwards;
+}
+.scroll-cue-label { font-size: 0.6rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--c-text-soft); }
+.scroll-cue-track {
+  width: 1.5px; height: 48px;
+  background: linear-gradient(to bottom, var(--c-gold), transparent);
+  animation: trackPulse 2.8s ease-in-out infinite;
+}
+@keyframes trackPulse {
+  0%,100% { opacity: 0.4; }
+  50%     { opacity: 1; }
+}
+
+/* ================================================================
+   SECTION 2: ABOUT / STORY
+   ================================================================ */
+#about {
+  background: var(--c-surface);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7rem;
+  align-items: center;
+  max-width: var(--max-w);
+  width: 100%;
+  padding: 6rem 4rem;
+}
+
+/* !! REPLACE: Swap .owner-photo background-image with real photo !! */
+.owner-photo-wrap {
+  position: relative;
+}
+.owner-photo {
+  width: 100%; aspect-ratio: 4/5;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  position: relative;
+}
+/* !! REPLACE THIS ENTIRE RULE: set background-image: url('owner-photo.jpg'); background-size:cover; background-position:center top; !! */
+.owner-photo-inner {
+  width: 100%; height: 100%;
+  background: linear-gradient(160deg, #f0ebe3 0%, #e4d9c8 40%, #d8ccb8 100%);
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 0.75rem;
+  color: var(--c-text-soft);
+  font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase;
+  transition: transform var(--dur-lg) var(--ease);
+  background-image: url('owner.jpg'); background-size:cover; background-position:center top; 
+}
+.owner-photo:hover .owner-photo-inner { transform: scale(1.03); }
+.owner-photo-inner svg { opacity: 0.3; width: 48px; height: 48px; }
+
+/* Floating badge on photo */
+.owner-badge {
+  position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  border-radius: 14px;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid rgba(255,255,255,0.95);
+  box-shadow: var(--shadow-md);
+}
+/* !! REPLACE: Owner/founder name and title !! */
+.owner-badge-name { font-family: var(--font-head); font-size: 1.05rem; font-weight: 500; }
+.owner-badge-role { font-size: 0.7rem; color: var(--c-gold); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.15rem; font-weight: 500; }
+.owner-badge-quote { font-size: 0.78rem; color: var(--c-text-mid); margin-top: 0.5rem; font-style: italic; line-height: 1.5; }
+
+/* Decorative offset frame */
+.owner-photo-wrap::before {
+  content: '';
+  position: absolute; inset: -16px;
+  border: 1px solid var(--c-gold-light);
+  border-radius: 28px;
+  z-index: -1;
+  transition: transform var(--dur-lg) var(--ease);
+}
+.owner-photo-wrap:hover::before { transform: scale(1.02); }
+
+/* Stats row */
+.about-stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.5rem; margin-top: 2.5rem; }
+.astat {
+  padding: 1.4rem 1.2rem;
+  background: var(--c-surface2);
+  border-radius: 14px;
+  border: 1px solid var(--c-border);
+  transition: box-shadow var(--dur-sm) var(--ease), transform var(--dur-sm) var(--ease-spring);
+}
+.astat:hover { box-shadow: var(--shadow-md); transform: translateY(-4px); }
+/* !! REPLACE: Stat numbers and labels !! */
+.astat-num { font-family: var(--font-head); font-size: 1.8rem; font-weight: 300; color: var(--c-gold); }
+.astat-label { font-size: 0.72rem; color: var(--c-text-soft); margin-top: 0.2rem; letter-spacing: 0.04em; }
+
+/* ================================================================
+   SECTION 3: SERVICES / TREATMENTS
+   ================================================================ */
+#services {
+  background: var(--c-bg);
+  align-items: flex-start;
+  padding-top: 5rem;
+}
+
+.services-wrap {
+  max-width: var(--max-w);
+  width: 100%;
+  padding: 3rem 4rem 6rem;
+}
+
+.services-top {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: end;
+  margin-bottom: 4rem;
+}
+
+/* !! REPLACE: Add, remove, or relabel treatment cards as needed !! */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.service-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  padding: 2.2rem;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+  transition: border-color var(--dur-sm) var(--ease),
+              box-shadow var(--dur-sm) var(--ease),
+              transform var(--dur-sm) var(--ease-spring);
+}
+.service-card:hover {
+  border-color: var(--c-gold);
+  box-shadow: 0 8px 40px rgba(201,169,110,0.14);
+  transform: translateY(-6px);
+}
+
+/* Top accent line — animates on hover */
+.service-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 100%; height: 2px;
+  background: var(--grad-gold);
+  border-radius: 1px;
+  transition: right var(--dur-lg) var(--ease);
+}
+.service-card:hover::before { right: 0; }
+
+.service-icon-wrap {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: var(--c-gold-light);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; margin-bottom: 1.4rem;
+  transition: transform var(--dur-sm) var(--ease-spring),
+              background var(--dur-sm) var(--ease);
+}
+.service-card:hover .service-icon-wrap {
+  transform: scale(1.1) rotate(-4deg);
+  background: var(--c-gold);
+}
+
+/* !! REPLACE: Service name, duration, price, description !! */
+.service-meta {
+  display: flex; align-items: center; gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+.service-duration {
+  font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--c-text-soft); font-weight: 500;
+}
+.service-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--c-border); }
+.service-price { font-size: 0.62rem; letter-spacing: 0.1em; color: var(--c-gold); font-weight: 500; }
+
+.service-name { font-family: var(--font-head); font-size: 1.1rem; font-weight: 500; margin-bottom: 0.6rem; }
+.service-desc { font-size: 0.82rem; color: var(--c-text-soft); line-height: 1.65; }
+
+.service-book-link {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-size: 0.72rem; font-weight: 500; color: var(--c-gold);
+  margin-top: 1.2rem; text-decoration: none;
+  opacity: 0; transform: translateY(6px);
+  transition: opacity var(--dur-sm) var(--ease), transform var(--dur-sm) var(--ease);
+}
+.service-card:hover .service-book-link { opacity: 1; transform: translateY(0); }
+.service-book-link span { transition: transform var(--dur-sm) var(--ease-spring); }
+.service-book-link:hover span { transform: translateX(4px); }
+
+/* ================================================================
+   SECTION 4: EXPERIENCE / WHY US (full bleed dark section)
+   ================================================================ */
+#experience {
+  background: var(--grad-dark);
+  color: #fff;
+}
+
+.experience-inner {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8rem; align-items: center;
+  max-width: var(--max-w); width: 100%;
+  padding: 6rem 4rem;
+}
+
+.exp-eyebrow { color: var(--c-gold); }
+.exp-heading { color: #fff; }
+.exp-heading em { color: var(--c-gold); }
+
+.exp-body { color: rgba(255,255,255,0.65); max-width: 44ch; line-height: 1.8; }
+
+.exp-pillars { display: flex; flex-direction: column; margin-top: 2.5rem; }
+.exp-pillar {
+  display: flex; gap: 1.5rem; align-items: flex-start;
+  padding: 1.6rem 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  cursor: default;
+  transition: padding-left var(--dur-sm) var(--ease);
+}
+.exp-pillar:first-child { border-top: 1px solid rgba(255,255,255,0.07); }
+.exp-pillar:hover { padding-left: 0.5rem; }
+.exp-pillar-num { font-size: 0.6rem; letter-spacing: 0.25em; color: var(--c-gold); min-width: 2rem; padding-top: 0.15rem; }
+/* !! REPLACE: Pillar headings and descriptions !! */
+.exp-pillar-title { font-family: var(--font-head); font-size: 1rem; font-weight: 400; color: #fff; margin-bottom: 0.3rem; }
+.exp-pillar-text { font-size: 0.82rem; color: rgba(255,255,255,0.5); line-height: 1.7; }
+
+/* Right side: large ambient visual + floating stat cards */
+.exp-visual { position: relative; height: 500px; }
+
+/* Ambient orb */
+.exp-orb {
+  position: absolute; width: 340px; height: 340px;
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, rgba(201,169,110,0.35), rgba(138,158,138,0.15), transparent 70%);
+  filter: blur(40px);
+  animation: orbPulse 6s ease-in-out infinite alternate;
+}
+@keyframes orbPulse {
+  from { transform: translate(-50%,-50%) scale(1); opacity: 0.8; }
+  to   { transform: translate(-48%,-52%) scale(1.1); opacity: 1; }
+}
+
+/* !! REPLACE: Floating stat card numbers !! */
+.exp-stat-card {
+  position: absolute;
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px;
+  padding: 1.4rem 1.8rem;
+  transition: transform var(--dur-sm) var(--ease-spring), box-shadow var(--dur-sm) var(--ease);
+}
+.exp-stat-card:hover { transform: scale(1.04) translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+.exp-stat-card:nth-child(2) { top: 8%; left: 5%; }
+.exp-stat-card:nth-child(3) { top: 30%; right: 2%; }
+.exp-stat-card:nth-child(4) { bottom: 10%; left: 12%; }
+.esc-num { font-family: var(--font-head); font-size: 2.2rem; font-weight: 200; color: var(--c-gold); }
+.esc-label { font-size: 0.7rem; color: rgba(255,255,255,0.5); margin-top: 0.15rem; letter-spacing: 0.08em; }
+
+/* ================================================================
+   SECTION 5: BOOKING — the main action section
+   ================================================================ */
+#booking {
+  background: var(--c-surface2);
+  flex-direction: column;
+  padding: 8rem 4rem;
+}
+
+.booking-header { text-align: center; margin-bottom: 4rem; max-width: 560px; }
+
+.booking-card {
+  background: var(--c-surface);
+  border: 1px solid var(--c-border);
+  border-radius: 24px;
+  padding: 3rem;
+  max-width: 860px; width: 100%;
+  box-shadow: var(--shadow-lg);
+  position: relative; overflow: hidden;
+}
+.booking-card::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: var(--grad-gold);
+}
+
+/* Step tabs */
+.booking-steps {
+  display: flex; gap: 0; margin-bottom: 2.5rem;
+  background: var(--c-surface2);
+  border-radius: 12px; padding: 4px;
+}
+.b-step {
+  flex: 1; padding: 0.65rem 1rem; text-align: center;
+  font-family: var(--font-head); font-size: 0.72rem; font-weight: 500;
+  letter-spacing: 0.05em; text-transform: uppercase;
+  border-radius: 9px; border: none; background: transparent;
+  color: var(--c-text-soft); cursor: pointer;
+  transition: background var(--dur-sm) var(--ease), color var(--dur-sm) var(--ease),
+              box-shadow var(--dur-sm) var(--ease);
+}
+.b-step.active {
+  background: var(--c-surface);
+  color: var(--c-text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Booking panes */
+.b-pane { display: none; animation: paneIn var(--dur-md) var(--ease) forwards; }
+.b-pane.active { display: block; }
+@keyframes paneIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Service selector */
+.b-service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 0.75rem; }
+.b-service-opt {
+  padding: 1.1rem;
+  border: 1.5px solid var(--c-border);
+  border-radius: 14px; cursor: pointer;
+  transition: border-color var(--dur-sm) var(--ease), background var(--dur-sm) var(--ease),
+              transform var(--dur-sm) var(--ease-spring);
+  text-align: left;
+}
+.b-service-opt:hover { border-color: var(--c-gold); background: var(--c-gold-light); transform: scale(1.02); }
+.b-service-opt.selected { border-color: var(--c-gold); background: var(--c-gold-light); }
+.bso-name { font-family: var(--font-head); font-size: 0.88rem; font-weight: 500; }
+.bso-price { font-size: 0.72rem; color: var(--c-gold); margin-top: 0.15rem; font-weight: 500; }
+.bso-dur { font-size: 0.68rem; color: var(--c-text-soft); }
+
+/* Calendar strip */
+.b-calendar { }
+.b-cal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.2rem; }
+.b-cal-title { font-family: var(--font-head); font-size: 0.9rem; font-weight: 500; }
+.b-cal-nav { display: flex; gap: 0.5rem; }
+.b-cal-btn {
+  width: 32px; height: 32px; border-radius: 8px;
+  border: 1px solid var(--c-border); background: transparent; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.75rem; color: var(--c-text-mid);
+  transition: background var(--dur-xs), border-color var(--dur-xs);
+}
+.b-cal-btn:hover { background: var(--c-accent); color: #fff; border-color: var(--c-accent); }
+
+.b-cal-days-head {
+  display: grid; grid-template-columns: repeat(7,1fr); gap: 4px;
+  margin-bottom: 6px;
+}
+.b-cal-day-label { text-align: center; font-size: 0.62rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c-text-soft); padding: 0.3rem 0; }
+
+.b-cal-days { display: grid; grid-template-columns: repeat(7,1fr); gap: 4px; }
+.b-day {
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  border-radius: 10px; font-size: 0.82rem; cursor: pointer;
+  border: 1px solid transparent;
+  transition: background var(--dur-sm) var(--ease), border-color var(--dur-sm) var(--ease),
+              transform var(--dur-xs) var(--ease-spring);
+}
+.b-day:not(.empty):not(.past):hover { background: var(--c-gold-light); border-color: var(--c-gold); transform: scale(1.1); }
+.b-day.selected { background: var(--c-gold); color: #fff; font-weight: 500; transform: scale(1.1); }
+.b-day.past { opacity: 0.28; cursor: default; }
+.b-day.empty { cursor: default; }
+.b-day.today { border-color: var(--c-gold); color: var(--c-gold); font-weight: 500; }
+
+/* Time slots */
+.b-times { margin-top: 1.5rem; }
+.b-times-title { font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--c-text-soft); margin-bottom: 0.75rem; }
+.b-time-grid { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.b-time {
+  padding: 0.5rem 1rem; border-radius: 8px;
+  border: 1px solid var(--c-border); background: transparent;
+  font-size: 0.82rem; cursor: pointer; font-family: var(--font-head); font-weight: 400;
+  transition: background var(--dur-sm) var(--ease), border-color var(--dur-sm) var(--ease),
+              transform var(--dur-xs) var(--ease-spring);
+}
+.b-time:hover { border-color: var(--c-gold); background: var(--c-gold-light); transform: scale(1.05); }
+.b-time.selected { background: var(--c-gold); border-color: var(--c-gold); color: #fff; font-weight: 500; }
+.b-time.unavail { opacity: 0.3; cursor: not-allowed; text-decoration: line-through; }
+
+/* Contact form */
+.b-form { display: flex; flex-direction: column; gap: 1rem; }
+.b-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.b-field { display: flex; flex-direction: column; gap: 0.4rem; }
+.b-label { font-size: 0.65rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--c-text-soft); font-weight: 500; }
+.b-input, .b-select, .b-textarea {
+  padding: 0.8rem 1rem;
+  background: var(--c-surface2);
+  border: 1.5px solid var(--c-border);
+  border-radius: 10px;
+  font-family: var(--font-body); font-size: 0.88rem; font-weight: 300;
+  color: var(--c-text); outline: none;
+  transition: border-color var(--dur-sm) var(--ease), box-shadow var(--dur-sm) var(--ease);
+}
+.b-input:focus, .b-select:focus, .b-textarea:focus {
+  border-color: var(--c-gold);
+  box-shadow: 0 0 0 3px rgba(201,169,110,0.12);
+}
+.b-textarea { height: 90px; resize: vertical; }
+
+/* Booking summary */
+.b-summary {
+  background: var(--c-surface2);
+  border-radius: 14px; padding: 1.4rem 1.6rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--c-border);
+}
+.b-summary-row { display: flex; justify-content: space-between; align-items: center; padding: 0.4rem 0; }
+.b-summary-row:not(:last-child) { border-bottom: 1px solid var(--c-border); }
+.bsr-label { font-size: 0.78rem; color: var(--c-text-soft); }
+.bsr-val { font-size: 0.82rem; font-weight: 500; color: var(--c-text); }
+.bsr-val.gold { color: var(--c-gold); }
+
+/* Booking navigation */
+.b-nav { display: flex; justify-content: space-between; align-items: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--c-border); }
+.b-back { font-size: 0.78rem; color: var(--c-text-soft); background: none; border: none; cursor: pointer; font-family: var(--font-head); display: flex; align-items: center; gap: 0.4rem; transition: color var(--dur-xs); }
+.b-back:hover { color: var(--c-text); }
+
+/* ================================================================
+   SECTION 6: TESTIMONIALS
+   ================================================================ */
+#testimonials {
+  background: var(--c-surface);
+  flex-direction: column;
+  padding: 8rem 4rem;
+}
+
+.test-header { text-align: center; margin-bottom: 4.5rem; }
+
+.test-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem; max-width: var(--max-w); width: 100%;
+}
+
+.test-card {
+  background: var(--c-bg);
+  border: 1px solid var(--c-border);
+  border-radius: 20px;
+  padding: 2rem;
+  position: relative; overflow: hidden;
+  transition: border-color var(--dur-sm) var(--ease),
+              box-shadow var(--dur-sm) var(--ease),
+              transform var(--dur-sm) var(--ease-spring);
+}
+.test-card:hover { border-color: var(--c-gold); box-shadow: var(--shadow-gold); transform: translateY(-5px); }
+
+.test-stars { display: flex; gap: 0.2rem; margin-bottom: 1.2rem; }
+.test-star { color: var(--c-gold); font-size: 0.85rem; }
+
+/* !! REPLACE: Testimonial quotes, names, roles !! */
+.test-quote { font-family: var(--font-head); font-size: 0.92rem; font-style: italic; font-weight: 300; line-height: 1.7; color: var(--c-text); margin-bottom: 1.8rem; }
+.test-author { display: flex; align-items: center; gap: 0.9rem; }
+/* !! REPLACE: Author avatar initials or real photos !! */
+.test-avatar {
+  width: 38px; height: 38px; border-radius: 50%;
+  /* !! REPLACE: background-image: url('customer.jpg'); background-size: cover; !! */
+  background: linear-gradient(135deg, var(--c-gold-light), var(--c-sage-light));
+  border: 1.5px solid var(--c-border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem; font-weight: 600; color: var(--c-gold);
+  font-family: var(--font-head);
+}
+.test-name { font-size: 0.85rem; font-weight: 500; color: var(--c-text); }
+.test-role { font-size: 0.7rem; color: var(--c-text-soft); }
+
+/* Big quote mark */
+.test-card::before {
+  content: '\201C';
+  position: absolute; top: 1rem; right: 1.5rem;
+  font-size: 5rem; line-height: 1; font-family: Georgia, serif;
+  color: var(--c-gold-light);
+  transition: color var(--dur-sm);
+}
+.test-card:hover::before { color: rgba(201,169,110,0.25); }
+
+/* ================================================================
+   SECTION 7: FAQ
+   ================================================================ */
+#faq {
+  background: var(--c-bg);
+  flex-direction: column;
+  padding: 8rem 4rem;
+}
+
+.faq-inner { max-width: 720px; width: 100%; }
+.faq-header { margin-bottom: 3.5rem; text-align: center; }
+
+/* !! REPLACE: FAQ questions and answers !! */
+.faq-item {
+  border-bottom: 1px solid var(--c-border);
+  overflow: hidden;
+}
+.faq-question {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1.4rem 0; cursor: pointer;
+  font-family: var(--font-head); font-size: 1rem; font-weight: 400;
+  color: var(--c-text);
+  transition: color var(--dur-sm) var(--ease);
+  user-select: none;
+}
+.faq-question:hover { color: var(--c-gold); }
+.faq-icon {
+  width: 28px; height: 28px; border-radius: 8px;
+  border: 1px solid var(--c-border); display: flex; align-items: center; justify-content: center;
+  font-size: 1rem; color: var(--c-text-soft); flex-shrink: 0;
+  transition: transform var(--dur-md) var(--ease), background var(--dur-sm), border-color var(--dur-sm);
+}
+.faq-item.open .faq-icon { transform: rotate(45deg); background: var(--c-gold); border-color: var(--c-gold); color: #fff; }
+.faq-answer {
+  max-height: 0; overflow: hidden;
+  font-size: 0.88rem; color: var(--c-text-mid); line-height: 1.75;
+  transition: max-height var(--dur-lg) var(--ease), padding var(--dur-lg) var(--ease);
+}
+.faq-item.open .faq-answer { max-height: 300px; padding-bottom: 1.4rem; }
+
+/* ================================================================
+   SECTION 8: CONTACT / FOOTER CTA
+   ================================================================ */
+#contact {
+  background: var(--grad-dark);
+  flex-direction: column;
+  padding: 8rem 4rem;
+  color: #fff;
+}
+
+.contact-inner {
+  max-width: var(--max-w); width: 100%;
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 8rem; align-items: center;
+}
+
+.contact-eyebrow { color: var(--c-gold); }
+.contact-heading { color: #fff; }
+.contact-heading em { color: var(--c-gold); }
+.contact-body { color: rgba(255,255,255,0.6); margin-top: 1.2rem; max-width: 42ch; }
+
+/* !! REPLACE: Real contact details !! */
+.contact-details { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.2rem; }
+.contact-detail { display: flex; flex-direction: column; gap: 0.2rem; }
+.cd-label { font-size: 0.6rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--c-gold); font-weight: 500; }
+.cd-val { font-family: var(--font-head); font-size: 1rem; font-weight: 300; color: rgba(255,255,255,0.85); }
+
+/* !! REPLACE: Form action URL / integrate with Formspree or EmailJS !! */
+.contact-form { display: flex; flex-direction: column; gap: 1rem; }
+.c-field { display: flex; flex-direction: column; gap: 0.4rem; }
+.c-label { font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(255,255,255,0.4); font-weight: 500; }
+.c-input, .c-textarea {
+  padding: 0.85rem 1.1rem;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  color: #fff; font-family: var(--font-body); font-size: 0.88rem; font-weight: 300;
+  outline: none;
+  transition: border-color var(--dur-sm) var(--ease), background var(--dur-sm) var(--ease);
+}
+.c-input:focus, .c-textarea:focus {
+  border-color: var(--c-gold);
+  background: rgba(255,255,255,0.09);
+}
+.c-input::placeholder, .c-textarea::placeholder { color: rgba(255,255,255,0.25); }
+.c-textarea { height: 110px; resize: vertical; }
+
+/* ================================================================
+   FOOTER
+   ================================================================ */
+footer {
+  background: #0a0a08;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 2.5rem 4rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1.5rem;
+}
+/* !! REPLACE: Footer brand name !! */
+.footer-brand { font-family: var(--font-head); font-size: 1rem; font-weight: 500; color: rgba(255,255,255,0.7); }
+.footer-links { display: flex; gap: 2rem; list-style: none; }
+.footer-links a { font-size: 0.72rem; letter-spacing: 0.08em; color: rgba(255,255,255,0.4); text-decoration: none; transition: color var(--dur-sm); }
+.footer-links a:hover { color: var(--c-gold); }
+/* !! REPLACE: Year and business name !! */
+.footer-copy { font-size: 0.68rem; color: rgba(255,255,255,0.2); letter-spacing: 0.08em; }
+
+/* ================================================================
+   CURSOR DOT
+   ================================================================ */
+#cursor-dot {
+  position: fixed; pointer-events: none; z-index: 9999;
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--c-gold);
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s linear, opacity 0.3s;
+  mix-blend-mode: multiply;
+}
+#cursor-ring {
+  position: fixed; pointer-events: none; z-index: 9998;
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(201,169,110,0.4);
+  transform: translate(-50%,-50%);
+  transition: left 0.18s var(--ease-out), top 0.18s var(--ease-out),
+              width 0.3s var(--ease), height 0.3s var(--ease),
+              opacity 0.3s;
+}
+body.hovering #cursor-ring { width: 60px; height: 60px; border-color: rgba(201,169,110,0.6); }
+
+/* ================================================================
+   RESPONSIVE
+   ================================================================ */
+@media (max-width: 900px) {
+  nav { padding: 0 1.5rem; }
+  .nav-links { display: none; }
+  .hero-content { padding: 0 1.5rem; }
+  .hero-float-card { display: none; }
+  .about-grid, .experience-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+  .services-grid { grid-template-columns: 1fr; }
+  .test-grid { grid-template-columns: 1fr; }
+  .b-service-grid { grid-template-columns: 1fr 1fr; }
+  .b-form-row { grid-template-columns: 1fr; }
+  .services-top { grid-template-columns: 1fr; gap: 1.5rem; }
+  section { padding-left: 1.5rem !important; padding-right: 1.5rem !important; }
+  .services-wrap, .about-grid, .experience-inner,
+  .contact-inner, .faq-inner { padding: 3rem 1.5rem !important; }
+  footer { padding: 2rem 1.5rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- Custom cursor (desktop only) -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- ================================================================
+     NAVIGATION
+     !! REPLACE: Logo name, nav links, book button href !!
+     ================================================================ -->
+<nav id="main-nav">
+  <a href="#hero" class="nav-logo">
+    <span class="nav-logo-dot"></span>
+    Serenova<!-- !! REPLACE: Your spa name !! -->
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Treatments</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+  </ul>
+  <!-- !! REPLACE href with your booking anchor or external link !! -->
+  <a href="#booking" class="nav-book">Book Now</a>
+</nav>
+
+
+<!-- ================================================================
+     SECTION 1 — HERO
+     !! REPLACE: Headline, subtext, button labels, trust text !!
+     !! REPLACE: Float card service details !!
+     ================================================================ -->
+<section id="hero">
+  <div class="hero-bg-mesh"></div>
+  <div class="hero-grid"></div>
+
+  <!-- Blobs -->
+  <div class="blob blob-gold" style="width:500px;height:500px;top:-15%;right:5%;animation-delay:0s;"></div>
+  <div class="blob blob-sage" style="width:380px;height:380px;bottom:-10%;left:5%;animation-delay:-2s;"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow-wrap">
+      <span class="eyebrow">
+        <span class="eyebrow-line"></span>
+        <!-- !! REPLACE: Short category label !! -->
+        Premium Day Spa · Est. 2018
+      </span>
+    </div>
+
+    <h1 class="display-xl hero-headline">
+      <!-- !! REPLACE: Main hero headline !! -->
+      Restore.<br/><em>Renew.</em><br/>Radiate.
+    </h1>
+
+    <p class="body-lg hero-sub" style="max-width:46ch;">
+      <!-- !! REPLACE: Hero subheadline / value proposition !! -->
+      A sanctuary of calm in the heart of the city. Expert therapists, 
+      premium treatments, and a space designed entirely around your wellbeing.
+    </p>
+
+    <div class="hero-actions">
+      <!-- !! REPLACE: Button labels and hrefs !! -->
+      <a href="#booking" class="btn btn-dark">
+        Book a Treatment <span class="btn-icon">→</span>
+      </a>
+      <a href="#services" class="btn btn-outline">
+        View Treatments
+      </a>
+    </div>
+
+    <div class="hero-trust">
+      <div class="trust-avatars">
+        <!-- !! REPLACE: Customer initials or real avatar photos !! -->
+        <div class="trust-avatar">SR</div>
+        <div class="trust-avatar">MK</div>
+        <div class="trust-avatar">AL</div>
+        <div class="trust-avatar">TW</div>
+      </div>
+      <!-- !! REPLACE: Review count and rating !! -->
+      <p class="trust-text"><strong>4.9 ★</strong> from over 340 happy guests</p>
+    </div>
+  </div>
+
+  <!-- !! REPLACE: Floating card service name, duration, price !! -->
+  <div class="hero-float-card">
+    <span class="float-card-tag">Most Popular</span>
+    <div class="float-card-title">Signature Deep Tissue</div>
+    <div class="float-card-sub">Full body restoration</div>
+    <div class="float-card-row">
+      <span class="fcr-label">Duration</span>
+      <span class="fcr-val">90 min</span>
+    </div>
+    <div class="float-card-row">
+      <span class="fcr-label">Price</span>
+      <span class="fcr-val" style="color:var(--c-gold)">$140</span>
+    </div>
+    <div class="float-card-row">
+      <span class="fcr-label">Next slot</span>
+      <span class="fcr-val" style="color:var(--c-sage)">Today 3 PM</span>
+    </div>
+    <button class="float-card-btn" onclick="document.getElementById('booking').scrollIntoView({behavior:'smooth'})">
+      Book This Treatment
+    </button>
+  </div>
+
+  <div class="scroll-cue">
+    <span class="scroll-cue-label">Scroll</span>
+    <div class="scroll-cue-track"></div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 2 — ABOUT / OWNER
+     !! REPLACE: Owner photo, name, title, quote, bio, stats !!
+     ================================================================ -->
+<section id="about">
+  <div class="blob blob-warm" style="width:400px;height:400px;bottom:0;right:0;opacity:0.5;animation-delay:-1s;"></div>
+  <div class="about-grid">
+
+    <!-- LEFT: Owner photo -->
+    <div class="owner-photo-wrap fade-left">
+      <div class="owner-photo">
+        <!-- !! REPLACE THIS DIV: Remove inner div and the SVG icon, then set:
+             style="background-image:url('owner.jpg'); background-size:cover; background-position:center top;"
+             on the .owner-photo element !! -->
+        <div class="owner-photo-inner">
+
+        </div>
+      </div>
+      <div class="owner-badge">
+        <!-- !! REPLACE: Owner name !! -->
+        <div class="owner-badge-name">Elena Vasquez</div>
+        <!-- !! REPLACE: Owner title !! -->
+        <div class="owner-badge-role">Founder & Lead Therapist</div>
+        <!-- !! REPLACE: Short owner quote !! -->
+        <div class="owner-badge-quote">"Every guest deserves to leave feeling transformed."</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: Story copy + stats -->
+    <div>
+      <span class="eyebrow fade-up d1"><span class="eyebrow-line"></span>Our Story</span>
+      <h2 class="heading-lg fade-up d2">
+        <!-- !! REPLACE: About headline !! -->
+        Crafted for those<br/>who deserve <em>the best</em>.
+      </h2>
+      <p class="body-lg fade-up d3" style="margin-top:1.5rem;">
+        <!-- !! REPLACE: About paragraph 1 !! -->
+        Founded in 2018, Serenova was born from a simple belief — that true wellbeing 
+        isn't a luxury, it's a necessity. Our team of certified therapists brings decades 
+        of combined experience to every treatment.
+      </p>
+      <p class="body-lg fade-up d4" style="margin-top:1rem;">
+        <!-- !! REPLACE: About paragraph 2 !! -->
+        Located in [Your City], we use only premium, ethically sourced products. 
+        Every detail — the music, the scent, the lighting — is intentional.
+      </p>
+
+      <!-- !! REPLACE: 3 stat numbers and labels !! -->
+      <div class="about-stats fade-up d5">
+        <div class="astat">
+          <div class="astat-num" data-count="340">340+</div>
+          <div class="astat-label">Five-star reviews</div>
+        </div>
+        <div class="astat">
+          <div class="astat-num" data-count="12">12</div>
+          <div class="astat-label">Expert therapists</div>
+        </div>
+        <div class="astat">
+          <div class="astat-num" data-count="6">6yr</div>
+          <div class="astat-label">Years of care</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 3 — SERVICES / TREATMENTS
+     !! REPLACE: Add/remove service cards, update name/price/duration/desc !!
+     !! REPLACE: emoji icons with your own or SVG icons !!
+     ================================================================ -->
+<section id="services">
+  <div class="blob blob-gold" style="width:350px;height:350px;bottom:-10%;left:0;opacity:0.25;"></div>
+  <div class="services-wrap">
+    <div class="services-top">
+      <div>
+        <span class="eyebrow fade-up"><span class="eyebrow-line"></span>Treatments</span>
+        <h2 class="heading-lg fade-up d2">
+          <!-- !! REPLACE: Services headline !! -->
+          Every visit,<br/>a new <em>favourite</em>.
+        </h2>
+      </div>
+      <p class="body-lg fade-up d3">
+        <!-- !! REPLACE: Services intro text !! -->
+        From quick express treatments to indulgent half-day escapes — 
+        every service is tailored to exactly what your body needs today.
+      </p>
+    </div>
+
+    <div class="services-grid">
+
+      <!-- SERVICE 1 !! REPLACE !! -->
+      <div class="service-card scale-in d1">
+        <div class="service-icon-wrap">🌿</div>
+        <div class="service-meta">
+          <span class="service-duration">90 min</span>
+          <span class="service-sep"></span>
+          <span class="service-price">From $140</span>
+        </div>
+        <h3 class="service-name">Signature Deep Tissue</h3>
+        <p class="service-desc">Targeted pressure to release deep muscle tension. Ideal for chronic pain, athletes, and those carrying the weight of the week.</p>
+        <a href="#booking" class="service-book-link">Book this <span>→</span></a>
+      </div>
+
+      <!-- SERVICE 2 !! REPLACE !! -->
+      <div class="service-card scale-in d2">
+        <div class="service-icon-wrap">🌸</div>
+        <div class="service-meta">
+          <span class="service-duration">60 min</span>
+          <span class="service-sep"></span>
+          <span class="service-price">From $95</span>
+        </div>
+        <h3 class="service-name">Hot Stone Ritual</h3>
+        <p class="service-desc">Smooth basalt stones heated to the perfect temperature melt away tension while promoting deep relaxation and circulation.</p>
+        <a href="#booking" class="service-book-link">Book this <span>→</span></a>
+      </div>
+
+      <!-- SERVICE 3 !! REPLACE !! -->
+      <div class="service-card scale-in d3">
+        <div class="service-icon-wrap">✨</div>
+        <div class="service-meta">
+          <span class="service-duration">75 min</span>
+          <span class="service-sep"></span>
+          <span class="service-price">From $120</span>
+        </div>
+        <h3 class="service-name">Radiance Facial</h3>
+        <p class="service-desc">A deep-cleansing, brightening facial using Vitamin C serums and enzyme exfoliation. Your skin will glow for days.</p>
+        <a href="#booking" class="service-book-link">Book this <span>→</span></a>
+      </div>
+
+      <!-- SERVICE 4 !! REPLACE !! -->
+      <div class="service-card scale-in d2">
+        <div class="service-icon-wrap">🕯️</div>
+        <div class="service-meta">
+          <span class="service-duration">120 min</span>
+          <span class="service-sep"></span>
+          <span class="service-price">From $195</span>
+        </div>
+        <h3 class="service-name">Couples Sanctuary</h3>
+        <p class="service-desc">A private suite, side-by-side massages, champagne, and a shared bath ritual. Perfect for anniversaries and date nights.</p>
+        <a href="#booking" class="service-book-link">Book this <span>→</span></a>
+      </div>
+
+      <!-- SERVICE 5 !! REPLACE !! -->
+      <div class="service-card scale-in d3">
+        <div class="service-icon-wrap">💆</div>
+        <div class="service-meta">
+          <span class="service-duration">30 min</span>
+          <span class="service-sep"></span>
+          <span class="service-price">From $55</span>
+        </div>
+        <h3 class="service-name">Express Neck & Scalp</h3>
+        <p class="service-desc">A focused treatment for tension headaches and screen-related neck pain. A perfect midday reset.</p>
+        <a href="#booking" class="service-book-link">Book this <span>→</span></a>
+      </div>
+
+      <!-- SERVICE 6 !! REPLACE !! -->
+      <div class="service-card scale-in d4">
+        <div class="service-icon-wrap">🌺</div>
+        <div class="service-meta">
+          <span class="service-duration">180 min</span>
+          <span class="service-sep"></span>
+          <span class="service-price">From $280</span>
+        </div>
+        <h3 class="service-name">Half-Day Escape</h3>
+        <p class="service-desc">The full experience — massage, facial, body scrub, and full use of our thermal facilities. A complete reset.</p>
+        <a href="#booking" class="service-book-link">Book this <span>→</span></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 4 — EXPERIENCE / WHY US (dark section)
+     !! REPLACE: Headline, pillar headings + descriptions, stat numbers !!
+     ================================================================ -->
+<section id="experience">
+  <div class="experience-inner">
+    <div>
+      <span class="eyebrow exp-eyebrow fade-up d1"><span class="eyebrow-line"></span>The Difference</span>
+      <h2 class="heading-lg exp-heading fade-up d2">
+        <!-- !! REPLACE !! -->
+        Why guests keep<br/>coming <em>back</em>.
+      </h2>
+      <p class="body-lg exp-body fade-up d3" style="margin-top:1.5rem;">
+        <!-- !! REPLACE !! -->
+        We obsess over every detail because your experience begins the moment 
+        you step through our doors — and the feeling should last long after you leave.
+      </p>
+
+      <!-- !! REPLACE: Pillar headings and descriptions !! -->
+      <div class="exp-pillars">
+        <div class="exp-pillar fade-up d2">
+          <span class="exp-pillar-num">01</span>
+          <div>
+            <div class="exp-pillar-title">Certified Excellence</div>
+            <p class="exp-pillar-text">Every therapist holds advanced certification and completes 40+ hours of continued training annually.</p>
+          </div>
+        </div>
+        <div class="exp-pillar fade-up d3">
+          <span class="exp-pillar-num">02</span>
+          <div>
+            <div class="exp-pillar-title">Clean Beauty Only</div>
+            <p class="exp-pillar-text">We use exclusively vegan, cruelty-free, and sustainably sourced products — good for you, good for the planet.</p>
+          </div>
+        </div>
+        <div class="exp-pillar fade-up d4">
+          <span class="exp-pillar-num">03</span>
+          <div>
+            <div class="exp-pillar-title">Your Time, Protected</div>
+            <p class="exp-pillar-text">We never double-book, never rush. Your appointment time is sacred. Period.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: ambient visual with stat cards -->
+    <div class="exp-visual fade-right d2">
+      <div class="exp-orb"></div>
+      <!-- !! REPLACE: Stat numbers and labels !! -->
+      <div class="exp-stat-card">
+        <div class="esc-num">4.9</div>
+        <div class="esc-label">Average rating</div>
+      </div>
+      <div class="exp-stat-card">
+        <div class="esc-num">98%</div>
+        <div class="esc-label">Return rate</div>
+      </div>
+      <div class="exp-stat-card">
+        <div class="esc-num">12</div>
+        <div class="esc-label">Expert therapists</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 5 — BOOKING WIDGET
+     !! REPLACE: Service names, prices, durations, time slots !!
+     !! REPLACE: Wire form to backend (Formspree, Cal.com, custom API) !!
+     ================================================================ -->
+<section id="booking">
+  <div class="blob blob-gold" style="width:400px;height:400px;top:-10%;right:-5%;opacity:0.3;"></div>
+  <div class="blob blob-sage" style="width:350px;height:350px;bottom:-10%;left:-5%;opacity:0.25;"></div>
+
+  <div class="booking-header fade-up">
+    <span class="eyebrow" style="justify-content:center;"><span class="eyebrow-line"></span>Reservations</span>
+    <h2 class="heading-lg" style="text-align:center; margin-top:0.5rem;">
+      <!-- !! REPLACE !! -->
+      Reserve your <em>escape</em>.
+    </h2>
+    <p class="body-sm" style="margin-top:1rem; text-align:center; max-width:40ch; margin-inline:auto;">
+      <!-- !! REPLACE !! -->
+      Booking takes under 2 minutes. Instant confirmation, free cancellation up to 24h before.
+    </p>
+  </div>
+
+  <div class="booking-card scale-in d2">
+    <!-- Step tabs -->
+    <div class="booking-steps">
+      <button class="b-step active" data-step="0">① Service</button>
+      <button class="b-step" data-step="1">② Date & Time</button>
+      <button class="b-step" data-step="2">③ Your Details</button>
+    </div>
+
+    <!-- PANE 0: Choose service !! REPLACE: service names, prices, durations !! -->
+    <div class="b-pane active" id="pane-0">
+      <p class="body-sm" style="margin-bottom:1.2rem;">Select a treatment to get started:</p>
+      <div class="b-service-grid">
+        <div class="b-service-opt" data-service="Signature Deep Tissue" data-price="$140" data-dur="90 min">
+          <div class="bso-name">Deep Tissue</div>
+          <div class="bso-price">$140</div>
+          <div class="bso-dur">90 min</div>
+        </div>
+        <div class="b-service-opt" data-service="Hot Stone Ritual" data-price="$95" data-dur="60 min">
+          <div class="bso-name">Hot Stone</div>
+          <div class="bso-price">$95</div>
+          <div class="bso-dur">60 min</div>
+        </div>
+        <div class="b-service-opt" data-service="Radiance Facial" data-price="$120" data-dur="75 min">
+          <div class="bso-name">Radiance Facial</div>
+          <div class="bso-price">$120</div>
+          <div class="bso-dur">75 min</div>
+        </div>
+        <div class="b-service-opt" data-service="Couples Sanctuary" data-price="$195" data-dur="120 min">
+          <div class="bso-name">Couples</div>
+          <div class="bso-price">$195</div>
+          <div class="bso-dur">120 min</div>
+        </div>
+        <div class="b-service-opt" data-service="Express Neck & Scalp" data-price="$55" data-dur="30 min">
+          <div class="bso-name">Express</div>
+          <div class="bso-price">$55</div>
+          <div class="bso-dur">30 min</div>
+        </div>
+        <div class="b-service-opt" data-service="Half-Day Escape" data-price="$280" data-dur="180 min">
+          <div class="bso-name">Half-Day</div>
+          <div class="bso-price">$280</div>
+          <div class="bso-dur">180 min</div>
+        </div>
+      </div>
+      <div class="b-nav">
+        <span></span>
+        <button class="btn btn-dark" onclick="bookingNext(1)">Continue <span class="btn-icon">→</span></button>
+      </div>
+    </div>
+
+    <!-- PANE 1: Date & time !! REPLACE: available time slots !! -->
+    <div class="b-pane" id="pane-1">
+      <div class="b-calendar" id="b-calendar"></div>
+      <div class="b-times">
+        <div class="b-times-title">Available Times</div>
+        <!-- !! REPLACE: Time slots to match your real availability !! -->
+        <div class="b-time-grid" id="b-times-grid">
+          <button class="b-time" data-time="9:00 AM">9:00 AM</button>
+          <button class="b-time" data-time="10:00 AM">10:00 AM</button>
+          <button class="b-time" data-time="11:00 AM">11:00 AM</button>
+          <button class="b-time unavail">12:00 PM</button>
+          <button class="b-time" data-time="1:00 PM">1:00 PM</button>
+          <button class="b-time" data-time="2:00 PM">2:00 PM</button>
+          <button class="b-time unavail">3:00 PM</button>
+          <button class="b-time" data-time="4:00 PM">4:00 PM</button>
+          <button class="b-time" data-time="5:00 PM">5:00 PM</button>
+          <button class="b-time" data-time="6:00 PM">6:00 PM</button>
+        </div>
+      </div>
+      <div class="b-nav">
+        <button class="b-back" onclick="bookingNext(0)">← Back</button>
+        <button class="btn btn-dark" onclick="bookingNext(2)">Continue <span class="btn-icon">→</span></button>
+      </div>
+    </div>
+
+    <!-- PANE 2: Details + confirmation -->
+    <div class="b-pane" id="pane-2">
+      <!-- Summary -->
+      <div class="b-summary">
+        <div class="b-summary-row"><span class="bsr-label">Treatment</span><span class="bsr-val" id="sum-service">—</span></div>
+        <div class="b-summary-row"><span class="bsr-label">Date</span><span class="bsr-val" id="sum-date">—</span></div>
+        <div class="b-summary-row"><span class="bsr-label">Time</span><span class="bsr-val" id="sum-time">—</span></div>
+        <div class="b-summary-row"><span class="bsr-label">Duration</span><span class="bsr-val" id="sum-dur">—</span></div>
+        <div class="b-summary-row"><span class="bsr-label">Total</span><span class="bsr-val gold" id="sum-price">—</span></div>
+      </div>
+      <!-- !! REPLACE: Field names, connect form action to your system !! -->
+      <div class="b-form">
+        <div class="b-form-row">
+          <div class="b-field"><label class="b-label">First Name</label><input class="b-input" placeholder="Jane" /></div>
+          <div class="b-field"><label class="b-label">Last Name</label><input class="b-input" placeholder="Smith" /></div>
+        </div>
+        <div class="b-form-row">
+          <div class="b-field"><label class="b-label">Email</label><input class="b-input" type="email" placeholder="jane@email.com" /></div>
+          <div class="b-field"><label class="b-label">Phone</label><input class="b-input" type="tel" placeholder="+1 (555) 000 0000" /></div>
+        </div>
+        <div class="b-field"><label class="b-label">Special Requests</label><textarea class="b-textarea" placeholder="Allergies, preferences, anything we should know..."></textarea></div>
+      </div>
+      <div class="b-nav">
+        <button class="b-back" onclick="bookingNext(1)">← Back</button>
+        <button class="btn btn-gold" onclick="confirmBooking()">Confirm Booking ✓</button>
+      </div>
+      <div id="booking-success" style="display:none;text-align:center;padding:2rem;">
+        <div style="font-size:2.5rem;margin-bottom:1rem;">✓</div>
+        <h3 style="font-family:var(--font-head);font-size:1.4rem;font-weight:300;margin-bottom:0.5rem;">You're all booked!</h3>
+        <p class="body-sm">A confirmation has been sent to your email. We can't wait to see you.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 6 — TESTIMONIALS
+     !! REPLACE: Quotes, names, roles, avatar initials or photos !!
+     ================================================================ -->
+<section id="testimonials">
+  <div class="blob blob-warm" style="width:450px;height:450px;top:0;right:0;opacity:0.4;"></div>
+
+  <div class="test-header">
+    <span class="eyebrow fade-up" style="justify-content:center;"><span class="eyebrow-line"></span>Reviews</span>
+    <h2 class="heading-lg fade-up d2" style="text-align:center; margin-top:0.5rem;">
+      <!-- !! REPLACE !! -->
+      What our guests <em>say</em>.
+    </h2>
+  </div>
+
+  <div class="test-grid">
+    <!-- TESTIMONIAL 1 !! REPLACE !! -->
+    <div class="test-card fade-up d1">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"I walked in with a tension headache and walked out feeling like a completely different person. The deep tissue massage was the best I've ever had — and I've had many."</p>
+      <div class="test-author">
+        <!-- !! REPLACE: initials or swap for real photo !! -->
+        <div class="test-avatar">SR</div>
+        <div>
+          <!-- !! REPLACE !! -->
+          <div class="test-name">Sophie R.</div>
+          <div class="test-role">Regular guest since 2021</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIAL 2 !! REPLACE !! -->
+    <div class="test-card fade-up d3">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"Booked the couples package for our anniversary. The private suite was stunning, the staff were incredibly attentive, and the champagne was a gorgeous touch. 10/10."</p>
+      <div class="test-author">
+        <div class="test-avatar">TM</div>
+        <div>
+          <div class="test-name">Thomas & Mia</div>
+          <div class="test-role">Anniversary visit</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TESTIMONIAL 3 !! REPLACE !! -->
+    <div class="test-card fade-up d5">
+      <div class="test-stars">★★★★★</div>
+      <p class="test-quote">"The online booking was so simple, and a therapist actually called beforehand to understand my specific concerns. That level of care before you even arrive says everything."</p>
+      <div class="test-author">
+        <div class="test-avatar">AL</div>
+        <div>
+          <div class="test-name">Amara L.</div>
+          <div class="test-role">First-time guest</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 7 — FAQ
+     !! REPLACE: Questions and answers !!
+     ================================================================ -->
+<section id="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <span class="eyebrow fade-up" style="justify-content:center;"><span class="eyebrow-line"></span>Common Questions</span>
+      <h2 class="heading-lg fade-up d2" style="text-align:center; margin-top:0.5rem;">
+        <!-- !! REPLACE !! -->
+        Everything you<br/>need to <em>know</em>.
+      </h2>
+    </div>
+
+    <!-- !! REPLACE: All Q&A pairs !! -->
+    <div class="faq-item fade-up d1">
+      <div class="faq-question">How far in advance should I book?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">We recommend booking 48–72 hours in advance to secure your preferred time. Same-day bookings are available subject to therapist availability.</div>
+    </div>
+    <div class="faq-item fade-up d2">
+      <div class="faq-question">What's your cancellation policy?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">Free cancellation up to 24 hours before your appointment. Cancellations within 24 hours incur a 50% fee. No-shows are charged in full.</div>
+    </div>
+    <div class="faq-item fade-up d3">
+      <div class="faq-question">Do you offer gift cards?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">Yes! Digital gift cards are available in any denomination from $50 upwards. They can be purchased online and are delivered instantly by email.</div>
+    </div>
+    <div class="faq-item fade-up d4">
+      <div class="faq-question">What should I wear / bring?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">Just yourself. We provide robes, slippers, towels, and all amenities. Arrive 10–15 minutes early to settle in and complete your intake form.</div>
+    </div>
+    <div class="faq-item fade-up d5">
+      <div class="faq-question">Are your products organic / cruelty-free?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">Absolutely. We use exclusively vegan, cruelty-free, and sustainably sourced products. Full ingredient lists are available on request.</div>
+    </div>
+    <div class="faq-item fade-up d6">
+      <div class="faq-question">Do you offer memberships or packages?<span class="faq-icon">+</span></div>
+      <div class="faq-answer">Yes — our monthly membership gives you one treatment per month plus 20% off all additional services. Ask at reception or contact us for details.</div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     SECTION 8 — CONTACT
+     !! REPLACE: Contact details, form action !!
+     ================================================================ -->
+<section id="contact">
+  <div class="blob blob-gold" style="width:500px;height:500px;top:-20%;left:-10%;opacity:0.12;"></div>
+
+  <div class="contact-inner">
+    <div>
+      <span class="eyebrow contact-eyebrow fade-up d1"><span class="eyebrow-line" style="background:var(--c-gold);"></span>Get In Touch</span>
+      <h2 class="heading-lg contact-heading fade-up d2">
+        <!-- !! REPLACE !! -->
+        We'd love to<br/>hear from <em>you</em>.
+      </h2>
+      <p class="contact-body fade-up d3">
+        <!-- !! REPLACE !! -->
+        Questions, special occasions, group bookings — our team is here to make sure your experience is perfect before it begins.
+      </p>
+      <!-- !! REPLACE: Real contact info !! -->
+      <div class="contact-details">
+        <div class="contact-detail fade-up d3">
+          <span class="cd-label">Email</span>
+          <span class="cd-val">hello@serenovaspa.com</span><!-- !! REPLACE !! -->
+        </div>
+        <div class="contact-detail fade-up d4">
+          <span class="cd-label">Phone</span>
+          <span class="cd-val">+1 (555) 000-0000</span><!-- !! REPLACE !! -->
+        </div>
+        <div class="contact-detail fade-up d5">
+          <span class="cd-label">Address</span>
+          <span class="cd-val">123 Serenity Lane, Your City<!-- !! REPLACE !! --></span>
+        </div>
+        <div class="contact-detail fade-up d6">
+          <span class="cd-label">Hours</span>
+          <span class="cd-val">Mon–Sat 9am–8pm · Sun 10am–6pm<!-- !! REPLACE !! --></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- !! REPLACE: Form action + connect to your email service !! -->
+    <form class="contact-form fade-right d2" onsubmit="handleContact(event)">
+      <div class="c-field">
+        <label class="c-label">Name</label>
+        <input class="c-input" placeholder="Your name" required/>
+      </div>
+      <div class="c-field">
+        <label class="c-label">Email</label>
+        <input class="c-input" type="email" placeholder="your@email.com" required/>
+      </div>
+      <div class="c-field">
+        <label class="c-label">Message</label>
+        <textarea class="c-textarea" placeholder="How can we help?" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-gold" style="align-self:flex-start;">
+        Send Message <span class="btn-icon">→</span>
+      </button>
+      <p id="contact-ok" style="display:none;color:var(--c-gold);font-size:0.8rem;margin-top:0.5rem;letter-spacing:0.05em;">
+        ✓ Message received! We'll reply within 24 hours.
+      </p>
+    </form>
+  </div>
+</section>
+
+
+<!-- ================================================================
+     FOOTER
+     !! REPLACE: Brand name, links, copyright !!
+     ================================================================ -->
+<footer>
+  <div class="footer-brand">Serenova<!-- !! REPLACE !! --></div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Treatments</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#">Privacy</a></li>
+    <li><a href="#">Terms</a></li>
+    <!-- !! REPLACE: Social links !! -->
+    <li><a href="#">Instagram</a></li>
+  </ul>
+  <!-- !! REPLACE: Year and name !! -->
+  <p class="footer-copy">© 2025 Serenova Spa. All rights reserved.</p>
+</footer>
+
+
+<!-- ================================================================
+     JAVASCRIPT
+     Scroll reveals · Parallax · Nav · Booking widget · Calendar · FAQ
+     (Generally no customization needed — just the booking slots above)
+     ================================================================ -->
+<script>
+/* ---- Scroll reveal ---- */
+const revealEls = document.querySelectorAll('.fade-up,.fade-in,.fade-left,.fade-right,.scale-in');
+const ro = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+revealEls.forEach(el => ro.observe(el));
+
+/* ---- Nav scroll ---- */
+const nav = document.getElementById('main-nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('solid', window.scrollY > 60);
+}, { passive: true });
+
+/* ---- Blob parallax ---- */
+const blobs = document.querySelectorAll('.blob');
+let raf = false;
+window.addEventListener('scroll', () => {
+  if (!raf) {
+    requestAnimationFrame(() => {
+      const sy = window.scrollY;
+      blobs.forEach((b, i) => {
+        const speeds = [0.07, -0.05, 0.04, -0.06, 0.05];
+        b.style.transform = `translateY(${sy * speeds[i % speeds.length]}px)`;
+      });
+      raf = false;
+    });
+    raf = true;
+  }
+}, { passive: true });
+
+/* ---- Custom cursor ---- */
+const dot = document.getElementById('cursor-dot');
+const ring = document.getElementById('cursor-ring');
+let mx = 0, my = 0, rx = 0, ry = 0;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function animCursor() {
+  dot.style.left = mx + 'px'; dot.style.top = my + 'px';
+  rx += (mx - rx) * 0.12; ry += (my - ry) * 0.12;
+  ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+  requestAnimationFrame(animCursor);
+})();
+document.querySelectorAll('a,button,.service-card,.test-card,.b-day,.b-time').forEach(el => {
+  el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+  el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+});
+document.addEventListener('mouseleave', () => { dot.style.opacity='0'; ring.style.opacity='0'; });
+document.addEventListener('mouseenter', () => { dot.style.opacity='1'; ring.style.opacity='1'; });
+
+/* ---- FAQ accordion ---- */
+document.querySelectorAll('.faq-question').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  });
+});
+
+/* ---- Booking widget state ---- */
+let bookingState = { service: null, price: null, dur: null, date: null, time: null };
+
+// Service selection
+document.querySelectorAll('.b-service-opt').forEach(opt => {
+  opt.addEventListener('click', () => {
+    document.querySelectorAll('.b-service-opt').forEach(o => o.classList.remove('selected'));
+    opt.classList.add('selected');
+    bookingState.service = opt.dataset.service;
+    bookingState.price   = opt.dataset.price;
+    bookingState.dur     = opt.dataset.dur;
+  });
+});
+
+// Time selection
+document.querySelectorAll('.b-time:not(.unavail)').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.b-time').forEach(x => x.classList.remove('selected'));
+    t.classList.add('selected');
+    bookingState.time = t.dataset.time;
+  });
+});
+
+// Step nav
+function bookingNext(step) {
+  document.querySelectorAll('.b-pane').forEach((p,i) => {
+    p.classList.toggle('active', i === step);
+  });
+  document.querySelectorAll('.b-step').forEach((s,i) => {
+    s.classList.toggle('active', i === step);
+  });
+  if (step === 2) updateSummary();
+}
+
+function updateSummary() {
+  document.getElementById('sum-service').textContent = bookingState.service || '—';
+  document.getElementById('sum-date').textContent    = bookingState.date   || '—';
+  document.getElementById('sum-time').textContent    = bookingState.time   || '—';
+  document.getElementById('sum-dur').textContent     = bookingState.dur    || '—';
+  document.getElementById('sum-price').textContent   = bookingState.price  || '—';
+}
+
+function confirmBooking() {
+  document.querySelector('#pane-2 .b-summary').style.display = 'none';
+  document.querySelector('#pane-2 .b-form').style.display = 'none';
+  document.querySelector('#pane-2 .b-nav').style.display = 'none';
+  document.getElementById('booking-success').style.display = 'block';
+  // !! REPLACE: Call your booking API / form submission here !!
+}
+
+/* ---- Calendar ---- */
+(function buildCalendar() {
+  const cal = document.getElementById('b-calendar');
+  const today = new Date();
+  let cur = new Date(today);
+  cur.setDate(1);
+
+  function render() {
+    const year = cur.getFullYear(), month = cur.getMonth();
+    const monthName = cur.toLocaleString('default', { month: 'long' });
+    const firstDay  = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const days = ['Su','Mo','Tu','We','Th','Fr','Sa'];
+
+    let html = `
+      <div class="b-cal-header">
+        <span class="b-cal-title">${monthName} ${year}</span>
+        <div class="b-cal-nav">
+          <button class="b-cal-btn" id="cal-prev">‹</button>
+          <button class="b-cal-btn" id="cal-next">›</button>
+        </div>
+      </div>
+      <div class="b-cal-days-head">${days.map(d=>`<div class="b-cal-day-label">${d}</div>`).join('')}</div>
+      <div class="b-cal-days">
+    `;
+    for (let i=0; i<firstDay; i++) html += `<div class="b-day empty"></div>`;
+    for (let d=1; d<=daysInMonth; d++) {
+      const date = new Date(year, month, d);
+      const isPast = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const isToday = d===today.getDate() && month===today.getMonth() && year===today.getFullYear();
+      html += `<div class="b-day${isPast?' past':''}${isToday?' today':''}" data-date="${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}">${d}</div>`;
+    }
+    html += `</div>`;
+    cal.innerHTML = html;
+
+    document.getElementById('cal-prev').onclick = () => { cur.setMonth(cur.getMonth()-1); render(); };
+    document.getElementById('cal-next').onclick = () => { cur.setMonth(cur.getMonth()+1); render(); };
+
+    cal.querySelectorAll('.b-day:not(.empty):not(.past)').forEach(d => {
+      d.addEventListener('click', () => {
+        cal.querySelectorAll('.b-day').forEach(x => x.classList.remove('selected'));
+        d.classList.add('selected');
+        const ds = d.dataset.date;
+        const dt = new Date(ds + 'T12:00:00');
+        bookingState.date = dt.toLocaleDateString('en-US', {weekday:'short', month:'short', day:'numeric'});
+      });
+    });
+  }
+  render();
+})();
+
+/* ---- Contact form ---- */
+function handleContact(e) {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.textContent = 'Sending…'; btn.disabled = true;
+  // !! REPLACE: Wire to Formspree: fetch('https://formspree.io/f/YOUR_ID', {method:'POST',body:new FormData(e.target)}) !!
+  setTimeout(() => {
+    document.getElementById('contact-ok').style.display = 'block';
+    btn.style.display = 'none'; e.target.reset();
+  }, 1400);
+}
+
+/* ---- Disable snap on mobile ---- */
+if (window.innerWidth < 768) document.documentElement.style.scrollSnapType = 'none';
+</script>
+</body>
+</html>
